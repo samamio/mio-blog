@@ -554,6 +554,15 @@ svg {
   max-inline-size: 1rem;
 }
 
+.mermaid svg {
+  /* Fallback for older browsers */
+  max-height: none;
+  max-width: none;
+  /* Modern logical properties */
+  max-block-size: none;
+  max-inline-size: none;
+}
+
 .feather {
   /* Fallback for older browsers */
   width: 1.5rem;
