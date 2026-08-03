@@ -30,11 +30,18 @@
       div.textContent = code.textContent;
       pre.parentNode.replaceChild(div, pre);
     });
-    mermaid.run();
+    mermaid.run().then(function () {
+      document.querySelectorAll('.mermaid svg').forEach(function (svg) {
+        svg.removeAttribute('style');
+        svg.style.width = '100%';
+        svg.style.maxWidth = '1200px';
+        svg.style.height = 'auto';
+      });
+    });
   });
 </script>
 <style>
   .mermaid { overflow-x: auto; margin: 1.5em 0; text-align: center; }
-  .mermaid svg { width: 100%; min-width: 720px; max-width: 1100px; height: auto; }
+  .mermaid svg { width: 100% !important; max-width: 1200px !important; height: auto !important; }
 </style>
 {{ end }}
