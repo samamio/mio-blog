@@ -46,10 +46,12 @@
     overflow-y: hidden;
     margin: 1.5em 0;
     text-align: center;
-    width: calc(100vw - 3rem);
-    max-width: 1200px;
-    margin-left: calc(50% - min((100vw - 3rem) / 2, 600px));
   }
-  .mermaid svg { width: 100% !important; max-width: 1200px !important; height: auto !important; }
+  .mermaid svg {
+    width: 1000px !important;
+    max-width: none !important;
+    height: auto !important;
+    display: inline-block;
+  }
 </style>
 {{ end }}
