@@ -118,12 +118,7 @@ L3 之所以能摸到门槛，靠的正是前面那套「事实与生成分离�
 
 - [《中华人民共和国个人信息保护法》](https://flk.npc.gov.cn/detail?id=ff8081817b6472a3017b656cc2040044&title=%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF%E4%BF%9D%E6%8A%A4%E6%B3%95)。
 - [i 背调](https://www.ibeidiao.com/)。
-- [i 背调](https://www.ibeidiao.com/)。
-- [北森](https://www.beisen.com/)、[Moka](https://www.mokahr.com/)。
 - [北森](https://www.beisen.com/)、[Moka](https://www.mokahr.com/)。
 - Microsoft 等机构 [GraphRAG](https://graphrag.com/) 相关研究。
-- Microsoft 等机构 [GraphRAG](https://graphrag.com/) 相关研究。
 - 合规部分依据《个人信息保护法》《网络安全法》《数据安全法》及公开司法案例整理，涉及具体业务开展时应由专业法律顾问出具正式意见。
-- 合规部分依据《个人信息保护法》《网络安全法》《数据安全法》及公开司法案例整理，涉及具体业务开展时应由专业法律顾问出具正式意见。
-- [小析智能](https://www.xiaoxizn.com/)。
 - [小析智能](https://www.xiaoxizn.com/)。
