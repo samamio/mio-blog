@@ -1,0 +1,14 @@
+{
+  "name": "personal-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "基于 Obsidian PKM 笔记自动构建的现代极简个人博客",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "sync-and-build": "node scripts/sync.mjs && node scripts/build.mjs",
+    "deploy": "node scripts/sync.mjs && node scripts/build.mjs && git add -A && git commit -m 'Update blog' && git push origin main"
+  }
+}

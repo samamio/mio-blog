@@ -1,0 +1,23 @@
+{
+  "site": {
+    "title": "Product Thinking",
+    "subtitle": "产品、内容、阅读与生活随笔",
+    "author": "Mio",
+    "bio": "一名关注内容生态、产品设计、技术演进与日常观察的写作者。这里收录了我在 Obsidian 中沉淀的长短文章，记录那些值得被留下的思考切片。",
+    "email": "",
+    "github": "",
+    "siteUrl": "https://mioblog.cc.cd",
+    "footerText": "用文字对抗遗忘，用思考丈量世界。"
+  },
+  "obsidianSourceDir": "/Users/mio/Documents/Obsidian Vault/PKM/博客",
+  "showDraftsInArchive": false,
+  "yearOrder": ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "更早"],
+  "tagRules": [
+    { "tag": "产品思考", "keywords": ["产品", "后发优势", "inspired", "读书", "用户", "场景", "需求"] },
+    { "tag": "内容与商业", "keywords": ["内容", "订阅", "广告", "分发", "商业化", "时间线", "评论"] },
+    { "tag": "科技与 AI", "keywords": ["AI", "人工智能", "区块链", "DALL-E", "Midjourney", "算法"] },
+    { "tag": "文化与考据", "keywords": ["梗", "YYDS", "迷因", "地震鲶", "考据", "阴阳师", "大明王朝"] },
+    { "tag": "读书笔记", "keywords": ["读后感", "inspired", "微信读书", "蜗牛读书", "《"] },
+    { "tag": "生活随笔", "keywords": ["购车", "焦虑", "随笔", "慢"] }
+  ]
+}

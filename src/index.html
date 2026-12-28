@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Thinking</title>
+  <link rel="alternate" type="application/rss+xml" title="订阅" href="./rss.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23F4F1EA'/><rect x='8' y='8' width='40' height='40' fill='%23E2362B'/><circle cx='72' cy='28' r='20' fill='%231D4ED8'/><polygon points='8,92 50,52 92,92' fill='%23F5C400'/></svg>" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 全屏包豪斯几何粒子背景（圆/方/三角） -->
+  <canvas id="bauhaus-bg" class="bauhaus-bg" aria-hidden="true"></canvas>
+
+  <!-- 顶部三原色滚动进度条 -->
+  <div id="page-progress" class="page-progress" aria-hidden="true"></div>
+
+  <!-- 包豪斯建筑框架外壳 -->
+  <div class="bauhaus-frame">
+    <!-- 顶部硬核网格导航栏 -->
+    <header class="bh-header">
+      <a href="#top" class="bh-brand">
+        <span class="bh-logo" aria-hidden="true">
+          <i class="g-sq"></i>
+          <i class="g-ci"></i>
+          <i class="g-tr"></i>
+        </span>
+        <span class="bh-brand-name" id="site-brand">Product Thinking</span>
+      </a>
+
+      <nav class="bh-nav" aria-label="主导航">
+        <a href="#stage-section" class="bh-nav-link active" data-section="stage-section">思维图谱</a>
+        <a href="#grid-section" class="bh-nav-link" data-section="grid-section">精选文章</a>
+        <a href="#archive-section" class="bh-nav-link" data-section="archive-section">时间轴</a>
+      </nav>
+
+      <div class="bh-actions">
+        <button type="button" class="bh-action-btn bg-yellow" id="open-search-btn">搜索</button>
+        <a href="./rss.xml" target="_blank" rel="noopener noreferrer" class="bh-action-btn bg-black">订阅</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 第一屏：包豪斯构成主义海报 Hero -->
+      <section class="bh-hero">
+        <div class="hero-left">
+          <div class="hero-color-bar" aria-hidden="true">
+            <span class="bar-red"></span>
+            <span class="bar-blue"></span>
+            <span class="bar-yellow"></span>
+          </div>
+
+          <h1 class="hero-title">
+            <span>Product</span>
+            <span class="title-outline">Thinking</span>
+          </h1>
+
+          <div class="hero-cta-row">
+            <button type="button" class="bh-btn bh-btn-red" id="hero-read-btn">
+              <span>开始阅读</span>
+              <span class="bh-arrow">→</span>
+            </button>
+            <a href="#grid-section" class="bh-btn bh-btn-white">
+              <span>全部文章</span>
+              <span class="bh-arrow">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 右侧：实时交互包豪斯几何构成动态装置 -->
+        <div class="hero-art-box" id="hero-art-box">
+          <canvas id="hero-art-canvas" class="hero-art-canvas" aria-hidden="true"></canvas>
+        </div>
+      </section>
+
+      <!-- 第二屏：可拖拽包豪斯几何思维图谱 -->
+      <section id="stage-section" class="bh-stage-section">
+        <div class="section-strip">
+          <div class="strip-title-cell bg-black">
+            <span class="strip-num">01</span>
+            <h2>思维图谱</h2>
+          </div>
+          <div class="strip-fill-cell">
+            <div class="topic-quick-bar" id="topic-quick-bar"></div>
+            <button type="button" class="bh-mini-btn" id="reset-graph-btn">重置</button>
+          </div>
+        </div>
+
+        <div class="stage-split">
+          <!-- 左侧：可拖拽物理几何图谱 -->
+          <div class="graph-stage" id="graph-stage">
+            <div class="graph-grid-bg" aria-hidden="true"></div>
+            <div id="crosshair-x" class="crosshair-x" aria-hidden="true"></div>
+            <div id="crosshair-y" class="crosshair-y" aria-hidden="true"></div>
+
+            <svg id="thinking-graph" viewBox="0 0 860 440" class="thinking-svg" role="img" aria-label="思维图谱">
+              <g id="graph-edges"></g>
+              <g id="graph-nodes"></g>
+            </svg>
+          </div>
+
+          <!-- 右侧：包豪斯色块焦点文章预览 -->
+          <aside class="stage-inspector" id="stage-inspector">
+            <div class="insp-stripe" id="insp-stripe">
+              <span id="insp-series">产品思考</span>
+              <span id="insp-year">2023</span>
+            </div>
+
+            <div class="insp-body">
+              <h3 class="insp-title" id="insp-title">正在载入…</h3>
+              <p class="insp-summary" id="insp-summary"></p>
+
+              <div class="insp-cover" id="insp-cover-wrap" hidden>
+                <img id="insp-cover" src="" alt="" loading="lazy" />
+              </div>
+
+              <div class="insp-peers" id="insp-peers"></div>
+            </div>
+
+            <button type="button" class="insp-read-btn" id="insp-read-btn">
+              <span>阅读全文</span>
+              <span>→</span>
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 包豪斯高对比跑马灯 -->
+      <div class="bh-marquee" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
+
+      <!-- 第三屏：蒙德里安建筑感文章网格 -->
+      <section id="grid-section" class="bh-grid-section">
+        <div class="section-strip">
+          <div class="strip-title-cell bg-blue">
+            <span class="strip-num">02</span>
+            <h2>精选文章</h2>
+          </div>
+          <div class="strip-fill-cell filter-strip" id="filter-strip"></div>
+        </div>
+
+        <div class="mondrian-grid" id="mondrian-grid"></div>
+      </section>
+
+      <!-- 第四屏：包豪斯时间轴 -->
+      <section id="archive-section" class="bh-archive-section">
+        <div class="section-strip">
+          <div class="strip-title-cell bg-red">
+            <span class="strip-num">03</span>
+            <h2>时间轴</h2>
+          </div>
+          <div class="strip-fill-cell bg-yellow">
+            <span class="strip-accent-label">全部归档</span>
+          </div>
+        </div>
+
+        <div class="timeline-col" id="timeline-board"></div>
+      </section>
+    </main>
+
+    <!-- 底部建筑页脚 -->
+    <footer class="bh-footer">
+      <div class="footer-cell">
+        <span class="bh-logo small" aria-hidden="true">
+          <i class="g-sq"></i>
+          <i class="g-ci"></i>
+          <i class="g-tr"></i>
+        </span>
+        <strong>Product Thinking</strong>
+      </div>
+      <div class="footer-actions">
+        <a href="./rss.xml" target="_blank" rel="noopener noreferrer" class="footer-btn">订阅</a>
+        <button type="button" class="footer-btn bg-yellow" id="footer-top-btn">回到顶部 ↑</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 侧滑包豪斯全文阅读抽屉 -->
+  <div id="reader-modal" class="reader-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-essay-title">
+    <div class="reader-drawer">
+      <div class="reader-progress-track">
+        <div id="reading-progress-bar" class="reader-progress-fill"></div>
+      </div>
+
+      <div class="reader-header">
+        <div class="reader-header-left">
+          <span class="reader-year-box" id="modal-essay-meta">2023</span>
+          <button type="button" class="reader-tool-btn" id="font-size-btn">放大字号</button>
+        </div>
+        <button type="button" class="reader-close-btn" id="close-reader-btn" aria-label="关闭">关闭 ×</button>
+      </div>
+
+      <div class="reader-body-grid" id="reader-body-grid">
+        <div class="reader-scroll" id="reader-scroll-body">
+          <header class="reader-title-block">
+            <h2 id="modal-essay-title" class="reader-title"></h2>
+            <div id="modal-essay-tags" class="reader-tags"></div>
+          </header>
+
+          <div id="modal-essay-content" class="prose"></div>
+
+          <nav class="reader-nav" id="reader-nav"></nav>
+        </div>
+
+        <aside class="reader-toc-col" id="reader-toc-col" hidden>
+          <div class="toc-label">目录</div>
+          <ul class="reader-toc-list" id="reader-toc-list"></ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局搜索弹窗 -->
+  <div id="search-modal" class="search-backdrop" hidden role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="search-dialog">
+      <div class="search-head">
+        <input id="search-input" type="search" placeholder="搜索文章或标签…" autocomplete="off" />
+        <button type="button" class="search-close-btn" id="search-close-btn">关闭</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- 图片全屏灯箱 -->
+  <div id="lightbox" class="lightbox-backdrop" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭">×</button>
+    <figure class="lightbox-fig">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
