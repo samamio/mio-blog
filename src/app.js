@@ -593,9 +593,9 @@ function renderFilterStrip() {
 
 function renderMondrianGrid() {
   const grid = document.getElementById('mondrian-grid');
-  const posts = state.data.posts.filter(
-    (p) => state.selectedFilter === '全部' || p.tags.includes(state.selectedFilter)
-  );
+  const posts = state.data.posts
+    .filter((p) => state.selectedFilter === '全部' || p.tags.includes(state.selectedFilter))
+    .slice(0, 4);
 
   grid.innerHTML = posts
     .map((p, idx) => {
