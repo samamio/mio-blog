@@ -49,7 +49,7 @@ function parseFrontmatter(raw) {
     const key = line.slice(0, idx).trim();
     let val = line.slice(idx + 1).trim();
     if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-      val = val.slice(1, -1);
+      val = val.slice(1, -1).replace(/\\"/g, '"').replace(/\\'/g, "'");
     } else if (val.startsWith('[') && val.endsWith(']')) {
       val = val
         .slice(1, -1)

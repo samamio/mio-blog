@@ -547,7 +547,7 @@ function renderInspector(post) {
 
   const series = state.seriesList.find((s) => s.name === state.activeSeries);
   const peersEl = document.getElementById('insp-peers');
-  const peers = series ? series.posts : [];
+  const peers = series ? series.posts.slice(0, 5) : [];
   peersEl.innerHTML =
     peers.length > 1
       ? peers
