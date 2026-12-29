@@ -720,6 +720,17 @@ function openReader(post) {
   const contentEl = document.getElementById('modal-essay-content');
   contentEl.innerHTML = post.html;
 
+  // Render Mermaid diagrams if present
+  const mermaidNodes = contentEl.querySelectorAll('.mermaid');
+  if (mermaidNodes.length > 0) {
+    import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')
+      .then(({ default: mermaid }) => {
+        mermaid.initialize({ startOnLoad: false, theme: 'base' });
+        return mermaid.run({ nodes: Array.from(mermaidNodes) });
+      })
+      .catch(() => {});
+  }
+
   const bodyGrid = document.getElementById('reader-body-grid');
   const tocCol = document.getElementById('reader-toc-col');
   const tocList = document.getElementById('reader-toc-list');

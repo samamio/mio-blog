@@ -1051,6 +1051,16 @@ button { font-family: inherit; cursor: pointer; background: none; border: 0; col
 .prose .md-figure img { max-width: 100%; border: var(--line); cursor: zoom-in; }
 .prose .md-figure figcaption { margin-top: 8px; font-size: 13px; color: var(--ink-muted); }
 .prose .table-wrap { margin: 1.6em 0; overflow-x: auto; border: var(--line); }
+.prose .mermaid {
+  margin: 1.8em 0;
+  padding: 20px;
+  border: var(--line);
+  background: var(--paper);
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+.prose .mermaid svg { max-width: 100%; height: auto; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.94em; }
 .prose th, .prose td { padding: 12px 14px; text-align: left; border-bottom: var(--line-thin); vertical-align: top; }
 .prose th { background: var(--yellow); font-weight: 900; }

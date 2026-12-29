@@ -168,8 +168,12 @@ function renderMarkdown(md) {
         i += 1;
       }
       i += 1; // skip closing ```
-      const langClass = lang ? ` class="language-${escapeHtml(lang)}"` : '';
-      html.push(`<pre><code${langClass}>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+      if (lang.toLowerCase() === 'mermaid') {
+        html.push(`<div class="mermaid">${escapeHtml(codeLines.join('\n'))}</div>`);
+      } else {
+        const langClass = lang ? ` class="language-${escapeHtml(lang)}"` : '';
+        html.push(`<pre><code${langClass}>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+      }
       continue;
     }
 
@@ -420,6 +424,7 @@ async function main() {
     const readingMinutes = Math.max(1, Math.ceil(wordCount / 380));
     const summary =
       meta.summary ||
+      meta.description ||
       (plainText.length > 135 ? `${plainText.slice(0, 135).trim()}…` : plainText);
     const cover = meta.cover || extractFirstImage(trimmedBody);
     const tags = Array.isArray(meta.tags) && meta.tags.length > 0
@@ -445,10 +450,12 @@ async function main() {
     });
   }
 
-  // Sort posts: by year rank ascending, then richer/newer first for visual balance
+  // Sort posts: by year rank ascending, then date descending, then richer first
   posts.sort((a, b) => {
     const diff = getYearRank(a.year) - getYearRank(b.year);
     if (diff !== 0) return diff;
+    const dateDiff = String(b.date).localeCompare(String(a.date));
+    if (dateDiff !== 0) return dateDiff;
     return b.wordCount - a.wordCount;
   });
 
